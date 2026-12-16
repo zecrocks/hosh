@@ -142,6 +142,7 @@ const ZEC_SERVERS: &[(&str, u16, bool)] = &[
     ("na.zec.rocks", 443, false),
     ("sa.zec.rocks", 443, false),
     ("zcashd.zec.rocks", 443, false),
+    ("zero.zec.rocks", 443, false),
     ("zaino.unsafe.zec.rocks", 443, false),
     ("zaino.testnet.unsafe.zec.rocks", 443, false),
     ("zcash.mysideoftheweb.com", 9067, false), // eZcash
