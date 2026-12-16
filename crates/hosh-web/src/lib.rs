@@ -2778,7 +2778,16 @@ async fn post_results(
         .basic_auth(&worker.clickhouse.user, Some(&worker.clickhouse.password))
         .header("Content-Type", "application/json")
         .body(result_json.to_string())
-        .query(&[("query", insert_query)])
+        // Each check result is a single row. Without async_insert every request
+        // creates its own data part, and if background merges fall behind the
+        // table hits TOO_MANY_PARTS and rejects all inserts. async_insert lets
+        // ClickHouse batch rows server-side; wait_for_async_insert keeps the
+        // request synchronous so failures still surface here.
+        .query(&[
+            ("query", insert_query.as_str()),
+            ("async_insert", "1"),
+            ("wait_for_async_insert", "1"),
+        ])
         .send()
         .await
         .map_err(|e| {

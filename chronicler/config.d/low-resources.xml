@@ -1,0 +1,18 @@
+<clickhouse>
+    <!-- Default logger level is "trace", which wrote ~65 MB (gzipped) every
+         ~8 minutes and has repeatedly filled the disk. -->
+    <logger>
+        <level>warning</level>
+        <size>100M</size>
+        <count>3</count>
+    </logger>
+
+    <!-- Defaults (8 GiB uncompressed cache, 5 GiB mark cache) exceed the RAM on
+         the production host. Memory pressure starves background merges, parts
+         pile up, and inserts then fail with TOO_MANY_PARTS. -->
+    <uncompressed_cache_size>268435456</uncompressed_cache_size>
+    <mark_cache_size>268435456</mark_cache_size>
+    <index_mark_cache_size>134217728</index_mark_cache_size>
+    <index_uncompressed_cache_size>134217728</index_uncompressed_cache_size>
+    <max_server_memory_usage_to_ram_ratio>0.75</max_server_memory_usage_to_ram_ratio>
+</clickhouse>
