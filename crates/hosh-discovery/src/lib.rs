@@ -319,6 +319,7 @@ const ZEC_SERVERS: &[(&str, u16, bool)] = &[
     ("z3.deepikaw.xyz", 443, true),
     ("mainnet.lightwalletd-rs-beta.zecdev.org", 443, true),
     ("testnet.lightwalletd-rs-beta.zecdev.org", 443, true),
+    ("shield.fastz.cash", 443, true),
     (
         "rqjlg3q7qul4i7ha2je3b4trp4o2xex5kwpxuzw75cltizyiwkh6s4ad.onion",
         443,
