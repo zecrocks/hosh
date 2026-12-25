@@ -296,7 +296,7 @@ const ZEC_SERVERS: &[(&str, u16, bool)] = &[
     ("z.devels.club", 443, true),
     ("api-zec.noderoller.cloud", 9067, true),
     ("zl.crendel.my", 443, true),
-    ("lightwalletd.mainnet.cipherscan.app", 443, true),
+    ("rpc.zecblock.com", 443, true),
     ("lwt.notmyf.art", 9067, true),
     ("zec.indahouse.me", 443, true),
     ("eu.zec.stardust.rest", 443, true),
